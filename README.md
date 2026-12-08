@@ -2,6 +2,8 @@
 
 **An LLM workflow that drafts WeChat messages for luxury Client Advisors (CAs), checks them against brand rules, and rewrites the ones that fail — evaluated with a 50-case test set and blind human review.**
 
+**[▶ Interactive demo](https://jiayiwang0715.github.io/projects/ondelune/)** — browse all 50 test cases with real model output, and try the rule checker in your browser.
+
 Built around a fictional champagne house, *Maison Ondelune* (月澜香槟). Given a client profile, a scenario, the chat history and product info, it returns **three Chinese message drafts in different styles** for the CA to choose from.
 
 ![Architecture](docs/architecture.png)
@@ -92,7 +94,7 @@ config/      brand rules & word lists, 6 scenario playbooks, product catalogue, 
 data/        50 test cases, 12 human exemplars (few-shot), sample cases
 src/ca_tool/ pipeline, rules, retrieval, prompts, LLM client, Excel report, CLI
 tests/       31 unit tests for the deterministic rules
-scripts/     test-set generator, blind A/B sheet, human-labelling sheet, failed-case cleanup, model listing
+scripts/     test-set generator, blind A/B sheet, human-labelling sheet, failed-case cleanup, model listing, demo-data export
 docs/        architecture diagram, test-set design, evaluation write-up
 outputs/     v1 & v2 results, human labels, model-comparison runs and blind reviews
 ```
@@ -127,6 +129,8 @@ To try a new situation, add one JSON line to a cases file (client, scenario, his
 ## 中文简介
 
 一个为奢侈品客户顾问（CA）写微信话术的 LLM 工具，品牌是虚构的香槟酒庄 Maison Ondelune（月澜香槟）。输入客户档案、场景、聊天记录和产品信息，输出 3 条不同风格的中文候选消息，先过代码规则检查（含幻觉比对），再由另一个模型打分，不合格的单条重写。
+
+在线 demo：https://jiayiwang0715.github.io/projects/ondelune/
 
 我用 50 个测试用例（35 个常规 + 15 个边界）跑了两个版本，并对 30 条消息做了人工盲评：v2 中「可以直接发」的比例从 33% 提高到 70%，违反规则的从 26% 降到 3%。最大的发现是：未经校准的 AI 裁判太松，人工判为不能发的 15 条消息，它一条都没抓到。所以现阶段它是 CA 的起草助手，发不发由人决定。
 
